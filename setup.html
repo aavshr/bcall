@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bcall - Setup</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="setup-header">
+      <h1>bcall</h1>
+      <p class="subtitle">Semantic search across your browsing history</p>
+    </div>
+
+    <div id="status" class="status" style="display: none;"></div>
+
+    <form id="setup-form">
+      <div class="field">
+        <label for="api-key">Mixedbread API Key</label>
+        <input type="password" id="api-key" placeholder="mxbai-..." autocomplete="off" required>
+      </div>
+
+      <div class="field">
+        <label>Quick Search Topics <span class="checkbox-hint">(optional)</span></label>
+        <div class="checkbox-hint" style="margin-bottom: 8px;">
+          Add topics to create shortcut buttons in the search popup.
+          You can always add more later in Settings.
+        </div>
+
+        <div class="topic-input-row">
+          <div class="topic-input-fields">
+            <input type="text" id="topic-name" placeholder="e.g. rust programming">
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="add-topic-btn">Add</button>
+        </div>
+
+        <ul class="topic-list" id="topic-list"></ul>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="save-btn">
+        Save &amp; Start
+      </button>
+    </form>
+  </div>
+
+  <script src="setup.js" type="module"></script>
+</body>
+</html>

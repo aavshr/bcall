@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="search-input-wrap">
+      <span class="search-icon">&loz;</span>
+      <input type="search" id="search-input" placeholder="Search history..." autofocus>
+    </div>
+
+    <div id="interests-bar" class="interests-bar" style="display: none;"></div>
+
+    <div id="status" class="status" style="display: none;"></div>
+
+    <ul class="results-list" id="results"></ul>
+
+    <div class="empty-state" id="empty-state">
+      <p>Type to search your history</p>
+    </div>
+
+    <div class="popup-footer">
+      <a href="#" id="options-link" class="footer-link">Settings</a>
+      <button id="pause-btn" class="footer-link pause-btn">Pause</button>
+    </div>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bcall - Settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>bcall Settings</h1>
+    <p class="subtitle">Manage your API key, search topics, and indexed pages</p>
+
+    <div id="status" class="status" style="display: none;"></div>
+
+    <div class="section">
+      <h2>API Key</h2>
+      <div class="field">
+        <input type="password" id="api-key" placeholder="mxbai-...">
+      </div>
+      <button class="btn btn-secondary btn-sm" id="update-key-btn">Update Key</button>
+    </div>
+
+    <div class="section">
+      <h2>Quick Search Topics</h2>
+      <div class="checkbox-hint" style="margin-bottom: 8px;">
+        These appear as shortcut buttons in the search popup.
+      </div>
+
+      <div class="topic-input-row">
+        <div class="topic-input-fields">
+          <input type="text" id="topic-name" placeholder="e.g. rust programming">
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="add-topic-btn">Add</button>
+      </div>
+
+      <ul class="topic-list" id="topic-list"></ul>
+    </div>
+
+    <div class="section">
+      <h2>Blocked Sites</h2>
+      <div class="checkbox-hint" style="margin-bottom: 8px;">
+        Pages from these hostnames will never be indexed. Subdomains are also blocked
+        (e.g. blocking "google.com" also blocks "mail.google.com").
+        Some sites are blocked by default.
+      </div>
+
+      <div class="topic-input-row">
+        <div class="topic-input-fields">
+          <input type="text" id="blocked-hostname" placeholder="e.g. example.com">
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="add-blocked-btn">Add</button>
+      </div>
+
+      <ul class="topic-list" id="blocked-list"></ul>
+
+      <details style="margin-top: 12px;">
+        <summary class="checkbox-hint" style="cursor: pointer;">Default blocked sites</summary>
+        <ul class="topic-list" id="default-blocked-list" style="margin-top: 8px;"></ul>
+      </details>
+    </div>
+
+    <div class="section">
+      <h2>Indexed Pages</h2>
+      <p class="subtitle">Pages indexed as you browse.</p>
+
+      <div class="items-toolbar">
+        <span class="items-count" id="items-count"></span>
+        <div class="items-toolbar-actions">
+          <button class="btn btn-secondary btn-sm" id="refresh-btn">Refresh</button>
+          <button class="btn btn-danger btn-sm" id="delete-all-btn">Delete All</button>
+        </div>
+      </div>
+      <div id="items-status" class="status status-loading" style="display: none;"></div>
+      <ul class="items-list" id="items-list"></ul>
+      <div class="empty-state" id="items-empty" style="display: none;">
+        <p>No pages indexed yet</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Status</h2>
+      <div id="store-info" class="status status-info">Loading...</div>
+    </div>
+  </div>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>
